@@ -9,7 +9,21 @@ user_data/*
 !user_data/notebooks
 !user_data/models
 !user_data/freqaimodels
+# Consolidated app branches: indicators, strategies, custom plugins, orderbook ML
+!user_data/indicators/
+!user_data/strategies/
+!user_data/custom_plugins/
+!user_data/orderbook_ml/
+!user_data/ft_autogluon_generators/
+!user_data/config_dynamic_stoploss.json
 user_data/freqaimodels/*
+!user_data/freqaimodels/*.py
+!user_data/freqaimodels/*.md
+!user_data/freqaimodels/requirements-*.txt
+!user_data/freqaimodels/autogluontabular/
+!user_data/freqaimodels/ag_multimodal/
+!user_data/freqaimodels/h2oautoml/
+!user_data/freqaimodels/tests/
 user_data/models/*
 user_data/notebooks/*
 freqtrade-plot.html
