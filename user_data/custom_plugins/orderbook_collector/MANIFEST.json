@@ -1,0 +1,34 @@
+{
+  "plugin_name": "orderbook_collector",
+  "version": "0.1.0",
+  "description": "Collects and stores orderbook data from exchanges for ML training",
+  "author": "Your Name",
+  "freqtrade_min_version": "2024.1",
+  "dependencies": {
+    "python": ["sqlalchemy>=2.0.0", "psycopg2-binary>=2.9.0 (PostgreSQL only)", "ccxt>=4.0.0"],
+    "system": ["postgresql (optional; SQLite works by default)"]
+  },
+  "notes": {
+    "ccxt": "Included with Freqtrade, no separate install needed"
+  },
+  "files": [
+    "__init__.py",
+    "collector.py",
+    "database.py",
+    "models.py",
+    "config.py",
+    "MANIFEST.json",
+    "DEV_NOTES.md"
+  ],
+  "database_tables": [
+    "orderbook_snapshots",
+    "orderbook_levels"
+  ],
+  "environment_variables": [
+    "DATABASE_URL"
+  ],
+  "integration_points": {
+    "strategy_callback": "bot_loop_start",
+    "example_strategy": "../strategies/OrderbookCollectorStrategy.py"
+  }
+}
