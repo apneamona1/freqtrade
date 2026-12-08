@@ -1,0 +1,4 @@
+# Opt-in AutoGluon Tabular FreqAI models (not part of core Freqtrade requirements)
+autogluon.tabular>=1.0.0
+autogluon.features>=1.0.0
+scikit-learn>=1.0.0
