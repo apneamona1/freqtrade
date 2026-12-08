@@ -16,6 +16,7 @@ user_data/*
 !user_data/orderbook_ml/
 !user_data/ft_autogluon_generators/
 !user_data/config_dynamic_stoploss.json
+!user_data/README.md
 user_data/freqaimodels/*
 !user_data/freqaimodels/*.py
 !user_data/freqaimodels/*.md
