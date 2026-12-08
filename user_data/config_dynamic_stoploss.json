@@ -1,0 +1,149 @@
+{
+  "max_open_trades": 3,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "fiat_display_currency": "USD",
+  "dry_run": true,
+  "dry_run_wallet": 1000,
+  "cancel_open_orders_on_exit": false,
+  
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "exit_timeout_count": 0,
+    "unit": "minutes"
+  },
+  
+  "entry_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0,
+    "check_depth_of_market": {
+      "enabled": false,
+      "bids_to_ask_delta": 1
+    }
+  },
+  
+  "exit_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  
+  "exchange": {
+    "name": "binance",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {},
+    "ccxt_async_config": {},
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "BNB/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  
+  "edge": {
+    "enabled": false
+  },
+  
+  "freqai": {
+    "enabled": true,
+    "purge_old_models": 2,
+    "train_period_days": 30,
+    "backtest_period_days": 7,
+    "live_retrain_hours": 24,
+    "expiration_hours": 1,
+    "identifier": "advanced_freqai_strategy",
+    "fit_live_predictions_candles": 300,
+    
+    "feature_parameters": {
+      "include_timeframes": [
+        "5m",
+        "15m",
+        "1h"
+      ],
+      "include_corr_pairlist": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "label_period_candles": 24,
+      "include_shifted_candles": 2,
+      "DI_threshold": 0.9,
+      "weight_factor": 0.9,
+      "principal_component_analysis": false,
+      "use_SVM_to_remove_outliers": true,
+      "svm_params": {
+        "shuffle": false,
+        "nu": 0.1
+      },
+      "use_DBSCAN_to_remove_outliers": false,
+      "stratify_training_data": 0,
+      "indicator_periods_candles": [10, 20, 40],
+      "shuffle_after_split": false,
+      "buffer_train_data_candles": 0
+    },
+    
+    "data_split_parameters": {
+      "test_size": 0.25,
+      "shuffle": false
+    },
+    
+    "model_training_parameters": {
+      "n_estimators": 1000,
+      "learning_rate": 0.02,
+      "max_depth": 8,
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    
+    "rl_config": {
+      "drop_ohlc_from_features": false,
+      "train_cycles": 25,
+      "max_trade_duration_candles": 300,
+      "max_training_drawdown_pct": 0.02,
+      "cpu_count": 8,
+      "model_type": "PPO",
+      "policy_type": "MlpPolicy",
+      "model_reward_parameters": {
+        "rr": 1,
+        "profit_aim": 0.025
+      }
+    }
+  },
+  
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
+  
+  "api_server": {
+    "enabled": false,
+    "listen_ip_address": "127.0.0.1",
+    "listen_port": 8080,
+    "verbosity": "error",
+    "enable_openapi": false,
+    "jwt_secret_key": "",
+    "ws_token": "",
+    "CORS_origins": [],
+    "username": "",
+    "password": ""
+  },
+  
+  "bot_name": "freqtrade_advanced_freqai",
+  "initial_state": "running",
+  "force_entry_enable": false,
+  "internals": {
+    "process_throttle_secs": 5
+  }
+}
