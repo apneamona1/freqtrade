@@ -1,0 +1,4 @@
+# Predictive RSI + dynamic stoploss dependencies (Freqtrade supplies pandas/numpy/TA-Lib)
+scipy>=1.11.0
+numba>=0.62
+# FreqAI model is configurable; AutoGluon is optional via app/freqautogluontabular.
